@@ -75,7 +75,17 @@ Nothing here is guesswork. We studied 12 real launch films, one picture at a tim
 
 Made and tested on a Mac. One small part, the sound listener, only works on a Mac.
 
-### Steps
+### The quick way
+
+One command installs all seven skills:
+
+```bash
+npx skills add formistra/motion-skills
+```
+
+It asks where to put them. Pick Claude Code. To update later, run it again.
+
+### By hand
 
 Get the files:
 
