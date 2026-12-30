@@ -13,3 +13,6 @@ node_modules/
 # Research notes, kept private
 studies/
 AUDIT.md
+
+# Sample films live on the release page, not in the repo
+sample/

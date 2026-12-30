@@ -188,20 +188,20 @@ You can also call a skill by name:
 
 `sound-design` builds each sound from scratch. There are no sound files to license.
 
-Want to hear them? Download [sample/sound-board.html](sample/sound-board.html) and open it. Press a button to play a sound.
+Want to hear them? Download [sound-board.html](https://github.com/formistra/motion-skills/releases/download/samples-v1/sound-board.html) and open it. Press a button to play a sound.
 
 ## Sample films
 
-Six test films are in [sample/](sample/). Click one, then press **View raw** to download it.
+Six test films are on the [sample films page](https://github.com/formistra/motion-skills/releases/tag/samples-v1). Click a name below to download it.
 
 | Film | Length | What it tests | Who made it |
 |---|---|---|---|
-| [tideline.mp4](sample/tideline.mp4) | 24 s | Every move | The author of the skills |
-| [pocketful.mp4](sample/pocketful.mp4) | 20 s | The skills alone | A fresh Claude with only the skills |
-| [larder.mp4](sample/larder.mp4) | 24 s | Every product frame | The author of the skills |
-| [quillo.mp4](sample/quillo.mp4) | 12 s, no sound | Product frames alone | A fresh Claude with only that skill |
-| [dottle.mp4](sample/dottle.mp4) | 21 s | Every morph | The author of the skills |
-| [tolla.mp4](sample/tolla.mp4) | 10 s, no sound | Morphs alone | A fresh Claude with only that skill |
+| [tideline.mp4](https://github.com/formistra/motion-skills/releases/download/samples-v1/tideline.mp4) | 24 s | Every move | The author of the skills |
+| [pocketful.mp4](https://github.com/formistra/motion-skills/releases/download/samples-v1/pocketful.mp4) | 20 s | The skills alone | A fresh Claude with only the skills |
+| [larder.mp4](https://github.com/formistra/motion-skills/releases/download/samples-v1/larder.mp4) | 24 s | Every product frame | The author of the skills |
+| [quillo.mp4](https://github.com/formistra/motion-skills/releases/download/samples-v1/quillo.mp4) | 12 s, no sound | Product frames alone | A fresh Claude with only that skill |
+| [dottle.mp4](https://github.com/formistra/motion-skills/releases/download/samples-v1/dottle.mp4) | 21 s | Every morph | The author of the skills |
+| [tolla.mp4](https://github.com/formistra/motion-skills/releases/download/samples-v1/tolla.mp4) | 10 s, no sound | Morphs alone | A fresh Claude with only that skill |
 
 The "fresh Claude" films matter most. They show what the skills do with no extra help. Each one found real faults, and we fixed them.
 
@@ -260,7 +260,6 @@ Passing the checker doesn't prove a film is good. It only finds known faults.
 
 ```
 skills/     the seven skills. This is the part you install
-sample/     six test films and a sound board
 docs/       pictures for this page
 ```
 
