@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1920, height=1080"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/launch-kit.js"></script><script src="assets/morph-kit.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1920px;height:1080px;overflow:hidden;background:#fbf4ec}
+#root{position:relative;width:1920px;height:1080px;font-family:Outfit,sans-serif;color:#2a0f2e;letter-spacing:-.03em}
+.clip,.fill{position:absolute;inset:0;overflow:hidden}
+.mid{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.big{font-size:180px;font-weight:700}
+.say{font-size:84px;font-weight:600;color:#fff;white-space:nowrap}
+.plan{width:900px;color:#2a0f2e}.plan h2{font-size:84px;font-weight:700;margin-bottom:34px}
+.row{display:flex;align-items:center;gap:30px;font-size:50px;font-weight:500;height:104px;border-top:3px solid #f1e4d9}.row i{width:44px;height:44px;border-radius:14px}.row b{margin-left:auto;font-weight:600;color:#8d7a8b}
+.card{position:absolute;border-radius:44px;background:#fff}.card>div{position:absolute;inset:44px;white-space:nowrap}.card p{font-size:46px;font-weight:600;opacity:.75}.card h3{font-size:104px;font-weight:700;position:absolute;left:0;bottom:-6px;line-height:1}
+.tile{width:150px;height:150px;border-radius:38px;flex:none;display:flex;align-items:center;justify-content:center}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="21" data-width="1920" data-height="1080" data-motion-blur="on">
+  <div id="s1" class="clip" data-start="0" data-duration="11.8" data-track-index="0"><div class="fill" style="background:#fbf4ec"></div>
+    <div class="mid"><div id="a1" class="big">You had a thought</div></div>
+    <div id="cards" class="fill">
+      <div class="card" style="left:260px;top:110px;width:800px;height:410px"><div><p>Menu</p><h3>Lemon chicken</h3></div></div>
+      <div class="card" style="left:1090px;top:110px;width:570px;height:410px"><div><p>Shopping</p><h3><span id="n1">0</span> things</h3></div></div>
+      <div class="card" style="left:260px;top:550px;width:570px;height:410px"><div><p>Guests</p><h3><span id="n2">0</span> of 6 in</h3></div></div>
+      <div class="card" style="left:860px;top:550px;width:800px;height:410px"><div><p>Start cooking</p><h3>4:30 Friday</h3></div></div>
+    </div>
+    <div id="dot"><div class="say">Dinner for six, Friday</div>
+      <div class="plan"><h2>Friday dinner</h2><div class="row"><i style="background:#ff4b2e"></i>Pick the menu<b>Tue</b></div><div class="row"><i style="background:#ffb629"></i>Buy the food<b>Thu</b></div><div class="row"><i style="background:#ff9fb8"></i>Ask the guests<b>Today</b></div><div class="row"><i style="background:#2a0f2e"></i>Start cooking<b>4:30</b></div></div>
+      <svg class="tick" width="240" height="240" viewBox="0 0 100 100"><path id="tk" d="M27,52L43,68L74,35" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="mid" style="top:470px"><div id="a2" class="big" style="font-size:130px">All sorted</div></div>
+  </div>
+  <div id="s2" class="clip" data-start="10.5" data-duration="4.9" data-track-index="1"><div id="win" class="fill" style="background:#2a0f2e;color:#fbf4ec">
+    <div id="mw" class="fill"><div class="mid"><div id="m1" class="big" style="font-size:300px">Notes in</div></div><div class="mid"><div id="m2" class="big" style="font-size:300px">Plans out</div></div></div>
+    <div id="dock" class="mid" style="top:800px;gap:34px"><div class="tile" style="background:#4a2a50"></div><div class="tile" style="background:#ffb629"></div><div id="app" class="tile" style="background:#e0401f"><span style="width:56px;height:56px;border-radius:50%;background:#fbf4ec"></span></div><div class="tile" style="background:#ff9fb8"></div><div class="tile" style="background:#4a2a50"></div></div>
+    <div id="red" class="fill" style="background:#ff4b2e"></div></div></div>
+  <div id="s3" class="clip" data-start="14.5" data-duration="6.5" data-track-index="2"><div id="sheet" class="fill" style="background:linear-gradient(180deg,#e8482a,#d53313 70%);color:#fbf4ec">
+    <div class="mid"><div id="b1" class="big" style="font-size:230px;display:flex;align-items:center"><span id="w1">Say it</span><span style="width:.13em;flex:none"></span><div id="gp" style="width:400px;height:170px;border-radius:85px;background:#fbf4ec;display:flex;align-items:center;justify-content:center"><div id="bars" style="display:flex;gap:16px;align-items:center;flex:none"></div></div><span style="width:.13em;flex:none"></span><span id="w2">once</span></div></div>
+    <div class="mid"><div id="b2" class="big" style="font-size:330px">Dottle</div></div>
+    <canvas id="cv" class="fill"></canvas>
+    <div class="mid" style="top:380px"><div id="b3" style="font-size:64px;font-weight:600">dottle.example</div></div>
+    <div id="stop"></div></div></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true}),F=1/30,X=MO.shapes,q=(s)=>document.querySelector(s),red="#ff4b2e",ink="#2a0f2e";
+q("#bars").innerHTML=Array.from({length:9},(_,i)=>`<i style="width:16px;height:${[34,70,104,58,120,80,46,92,38][i]}px;border-radius:8px;background:#d53313"></i>`).join("");
+function build(){
+ // 1 the full stop of the line is our dot
+ const A=q("#a1").getBoundingClientRect(),stop={x:A.right+30,y:A.bottom-62};
+ LK.words(tl,"#a1",0,{kind:"rise"});
+ const dot=MO.box("#dot",{x:stop.x,y:stop.y,w:0,h:0,r:200,bg:red});
+ dot.to(tl,{w:44,h:44},.8,7*F,{ease:"back.out(2.5)"});
+ tl.to("#a1",{x:-70,opacity:0,filter:"blur(10px)",duration:7*F,ease:"power3.in"},1.77);
+ dot.to(tl,{x:960,y:540,w:150,h:150},1.75,14*F);
+ // 2 dot to pill, typed line
+ dot.to(tl,{w:1040,h:200,r:100,show:".say"},2.5,13*F,{lead:"right"}); LK.type(tl,".say",2.72,24);
+ // 3 pill to card
+ dot.to(tl,{w:1080,h:760,r:56,bg:"#ffffff",show:".plan",shadow:"0px 50px 110px 0px rgba(42,15,46,0.16)"},4.5,13*F,{squeeze:true});
+ document.querySelectorAll(".row").forEach((r,i)=>tl.fromTo(r,{y:46,opacity:0},{y:0,opacity:1,duration:10*F,ease:"expo.out"},4.72+i*3*F));
+ // 4 card splits into four
+ const cols=[red,"#ffb629","#ff9fb8",ink],C=[...document.querySelectorAll(".card")];
+ const card=dot.now; dot.to(tl,{show:null},6.4,3*F,{out:[0,1]}); tl.set("#dot",{autoAlpha:0},6.5);
+ MO.split(tl,card,C,6.5,16*F,{r:56}); C.forEach((c,i)=>tl.fromTo(c,{backgroundColor:"#ffffff"},{backgroundColor:cols[i],color:i%3?ink:"#fff",duration:7*F,ease:"power2.out",immediateRender:false},6.5+i*F));
+ LK.count(tl,"#n1",0,14,6.75,.7); LK.count(tl,"#n2",0,5,6.75,.7); LK.drift(tl,"#cards",7.05,1.45,{rate:.01});
+ // 5 the four close into one round badge
+ MO.join(tl,C,{x:960,y:440,w:300,h:300},8.5,13*F,{r:150}); tl.to(C,{backgroundColor:red,duration:6*F},8.5).set("#cards",{scale:1},8.5);
+ dot.to(tl,{x:960,y:440,w:300,h:300,r:150,bg:red,shadow:"0px 0px 0px 0px rgba(42,15,46,0)"},8.6,F);
+ tl.set("#cards",{autoAlpha:0},8.5+13*F).set("#dot",{autoAlpha:1},8.5+13*F);
+ dot.to(tl,{w:330,h:330,r:999,show:".tick"},8.94,5*F,{in:[0,.2]}); dot.to(tl,{w:300,h:300,r:999,show:".tick"},8.94+5*F,8*F,{ease:"sine.inOut"});
+ MO.draw(tl,"#tk",8.98,10*F); LK.words(tl,"#a2",9.15,{kind:"rise"});
+ // 6 badge to star to flower: we look through it into the next scene
+ const w=MO.form("#win",{shape:X.circle(),x:960,y:440,s:300});
+ tl.set("#dot",{autoAlpha:0},10.5).to("#a2",{y:60,opacity:0,duration:6*F,ease:"power3.in"},10.35);
+ w.to(tl,{shape:X.star(.2),s:420,y:500},10.5,9*F,{turn:90}); w.to(tl,{shape:X.flower(),s:520,y:540},10.9,8*F); w.to(tl,{s:3600},11.17,13*F,{full:true,ease:MO.ease.open});
+ tl.to("#red",{opacity:0,duration:9*F,ease:"sine.inOut"},10.9);
+ // 7 word melts into word
+ tl.set("#m1",{opacity:0},0).set("#m1",{opacity:1},11.34); LK.ready(tl,"#m1",{scale:.7},11.34); LK.zoom(tl,"#m1",.7,1,11.34,15*F,"expo.out");
+ MO.melt(tl,"#mw","#m1","#m2",12.5,17*F); LK.drift(tl,"#mw",13.05,1.5);
+ tl.fromTo("#dock",{y:340},{y:0,duration:16*F,ease:"expo.out"},13.5);
+ // 8 app tile is pulled open like a cloth
+ const p=q("#app").getBoundingClientRect(),tile={x:p.left+75,y:p.top+75,w:150,h:150,r:38};
+ tl.fromTo("#app",{scale:1},{scale:.88,duration:3*F,ease:"power2.in",immediateRender:false},14.38).to("#app",{scale:1,duration:3*F},14.48);
+ MO.sheet(tl,"#sheet",tile,{x:960,y:540,w:1920,h:1080,r:0},14.5,17*F);
+ // 9 words part, voice grows between them
+ LK.words(tl,"#w1",14.85,{kind:"rise"}); LK.words(tl,"#w2",15.1,{kind:"rise"});
+ MO.gap(tl,"#gp",15.75,12*F,{margin:30});
+ [...q("#bars").children].forEach((b,i)=>tl.fromTo(b,{scaleY:.35},{scaleY:1,duration:.16,repeat:7,yoyo:true,ease:"sine.inOut",immediateRender:false},15.95+(i%3)*.05));
+ MO.gap(tl,"#gp",17.05,9*F,{close:true,margin:30});
+ // 10 line turns to dust and builds the name
+ MO.dust(tl,"#cv","#b1","#b2",17.5,1.45,{colors:["#fbf4ec","#ffd9a0","#2a0f2e"],n:2800});
+ const B=q("#b2").getBoundingClientRect(),end=MO.box("#stop",{x:B.right+44,y:B.bottom-112,w:0,h:0,r:99,bg:ink}); end.to(tl,{w:74,h:74},19,8*F,{ease:"back.out(2.5)"});
+ LK.words(tl,"#b3",18.95,{kind:"rise"});
+}
+document.fonts.load("700 200px Outfit").then(()=>document.fonts.load("600 80px Outfit")).then(()=>document.fonts.ready).then(()=>{build();window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;});
+</script></body></html>

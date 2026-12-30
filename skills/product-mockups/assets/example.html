@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1920, height=1080"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/launch-kit.js"></script><script src="assets/mockup-kit.js"></script><script src="assets/example-app.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1920px;height:1080px;overflow:hidden;background:#f6f1e4}
+#root{position:relative;width:1920px;height:1080px;font-family:Outfit,sans-serif;color:#1d2a22;letter-spacing:-.03em}
+.clip,.fill{position:absolute;inset:0;overflow:hidden}
+.mid{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.top{position:absolute;left:0;right:0;top:80px;text-align:center;white-space:nowrap}
+.big{font-size:190px;font-weight:700}.line{font-size:118px;font-weight:650}
+.lite{color:#f6f1e4}
+.cur{position:absolute;width:90px;height:90px}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="24" data-width="1920" data-height="1080" data-motion-blur="on">
+  <div id="s1" class="clip" data-start="0" data-duration="4" data-track-index="0"><div class="fill" style="background:#f6f1e4">
+    <div class="mid"><div id="a1" class="big">Out of oat milk.</div></div><div class="mid"><div id="a2" class="big" style="font-size:380px;color:#e8502f">Again.</div></div></div></div>
+  <div id="s2" class="clip" data-start="4" data-duration="4" data-track-index="0"><div id="bg2" class="fill" style="background:linear-gradient(#0a1912,#17402f)"></div>
+    <div id="m2" class="fill"></div><div id="b1" class="top line lite" style="top:190px;font-size:170px">Meet Larder</div></div>
+  <div id="s3" class="clip" data-start="8" data-duration="4.5" data-track-index="0"><div class="fill" style="background:#dfe8dd"></div><div id="m3" class="fill"></div>
+    <svg id="cur" class="cur" style="left:1640px;top:88px" viewBox="0 0 24 24"><path d="M4 2l15 11-6.6.9L9 20z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+  <div id="s4" class="clip" data-start="12.5" data-duration="3" data-track-index="0"><div class="fill" style="background:#f3b63f"></div><div id="m4" class="fill"></div><div id="d1" class="top line">Every shelf, counted.</div></div>
+  <div id="s5" class="clip" data-start="15.5" data-duration="3" data-track-index="0"><div class="fill" style="background:#0f2c21"></div><div id="m5" class="fill"></div><div id="veil" class="fill" style="background:#0f2c21"></div><div class="mid"><div id="e1" class="big lite">Every shop.</div></div></div>
+  <div id="s6" class="clip" data-start="18.5" data-duration="2.5" data-track-index="0"><div class="fill" style="background:#e8502f"></div><div id="m6" class="fill"></div></div>
+  <div id="s7" class="clip" data-start="21" data-duration="3" data-track-index="0"><div class="fill" style="background:linear-gradient(#0a1912,#17402f)"></div>
+    <div class="mid lite" style="flex-direction:column;gap:44px"><div id="lock" style="display:flex;align-items:center;gap:44px;font-size:220px;font-weight:700"><span id="mk"></span>Larder</div><div id="url" style="font-size:68px;font-weight:500">Never run out. larder.example</div></div></div>
+</div>
+<script>
+const L=LARDER,F=LK.F,tl=gsap.timeline({paused:true}),q=(s)=>document.querySelector(s);
+q("#mk").innerHTML=L.mark(190); q("#mk").style.display="flex";
+function build(){
+// 1 hook
+LK.words(tl,"#a1",0,{kind:"rise"}); const n1=LK.drift(tl,"#a1",0.7,1.1); LK.swap(tl,"#a1","#a2",2,{now:n1,big:1.6}); LK.drift(tl,"#a2",2.45,1.2);
+tl.set("#a2",{opacity:0},3.6);
+// 2 laptop wakes, then we dive into its screen
+let w=MK.stage("#m2"); const lap=MK.laptop(w,L.app(),{glow:"246,241,228",mark:L.mark(170),pose:{lean:-24,turn:-30,s:.54,y:-300}});
+MK.shut(lap);
+LK.words(tl,"#b1",4,{kind:"rise"});
+MK.to(tl,lap,{turn:-24},4,1,"none");
+tl.fromTo("#b1",{y:0},{y:-460,duration:.45,ease:"power3.in",immediateRender:false},4.95);
+MK.lid(tl,lap,104,5,1.05);
+MK.to(tl,lap,{turn:20,lean:-15,y:-70,s:.6},5,1.25,"power3.inOut"); MK.drift(tl,lap,6.25,.95,{turn:-2,s:.012});
+MK.to(tl,lap,MK.full(lap),7.2,.8,"power4.in");
+// 3 same picture, now flat: press the button, stock fills up, then lift one part
+w=MK.stage("#m3"); const br=MK.slab(w,L.app(),{w:1920,h:1200,r:26,pose:MK.full({kind:"slab",w:1920,h:1200})}); 
+const btn=br.face.querySelector(".btn"); LK.click(tl,"#cur",btn,8.95);
+br.face.querySelectorAll(".low").forEach((r,i)=>{const t=9.05+i*.12,b=r.querySelector("i"),k=r.lastElementChild;
+ tl.to(r,{backgroundColor:"#ffffff",duration:.3},t).to(b,{width:"92%",backgroundColor:"#2f7d56",duration:.6,ease:"expo.out"},t).set(k,{textContent:i?"6 bottles":"24 cartons",color:"#2f7d56"},t+.15);});
+MK.to(tl,br,{pose:"peek",s:.62,x:-60,y:30,z:0},10,.8,"expo.inOut"); MK.drift(tl,br,10.8,1.7,{turn:-4});
+MK.lift(tl,br,".use",10.75,{up:260,grow:1.25,x:170,y:70});
+MK.lift(tl,br,".save",10.95,{up:140,grow:1.1,x:110,y:110});
+// 4 slanted on the floor
+w=MK.stage("#m4",{depth:1900}); const fl=MK.browser(w,L.app(1),{w:1920,h:1154,url:"larder.example",gap:40,pose:{pose:"slant",s:.95,x:500,y:760,spin:-46}});
+MK.to(tl,fl,{x:40,y:230,spin:-32},12.5,.9,"expo.out"); MK.drift(tl,fl,13.4,2.1,{spin:4,x:-50,y:-20});
+LK.words(tl,"#d1",12.75,{kind:"rise"});
+// 5 tiled wall, then the words
+w=MK.stage("#m5"); const wl=MK.wall(w,L.tiles,{cols:6,rows:6,shadow:.4,pose:{pose:"wall",s:.95}});
+MK.to(tl,wl,{s:.66},15.5,1,"expo.out"); MK.drift(tl,wl,16.5,2,{turn:-3}); MK.slide(tl,wl,15.5,3,420);
+tl.fromTo("#veil",{opacity:0},{opacity:.82,duration:.3,ease:"power2.out"},16.95);
+tl.set("#e1",{opacity:0},0).set("#e1",{opacity:1},17); LK.ready(tl,"#e1",{scale:1.7},17); LK.zoom(tl,"#e1",1.7,1,17,.45,"expo.out"); LK.drift(tl,"#e1",17.45,1.05);
+// 6 tablet and phone
+w=MK.stage("#m6"); const tb=MK.tablet(w,L.app(1),{w:1920,h:1180,pose:{pose:"right",s:.52,x:250,y:1100}}), ph=MK.phone(w,L.phone(),{pose:{pose:"left",s:.5,x:-520,y:1250,z:200,turn:50}});
+MK.to(tl,tb,{y:-10},18.5,.9,"expo.out",1.6); MK.to(tl,ph,{y:20,turn:20},18.65,.95,"expo.out",1.4);
+// 7 end
+tl.set("#lock",{opacity:0},0).set("#lock",{opacity:1},21); LK.ready(tl,"#lock",{scale:1.5},21); LK.zoom(tl,"#lock",1.5,1,21,.5,"expo.out"); LK.words(tl,"#url",21.4,{kind:"rise",stagger:3*F});
+tl.to({}, {duration:.01},23.99);
+}
+build();
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+</script></body></html>

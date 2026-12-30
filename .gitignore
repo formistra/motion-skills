@@ -1,0 +1,15 @@
+# Private work and big files
+films/
+.cache/
+.studio-path
+
+# Leftovers
+.DS_Store
+__pycache__/
+*.pyc
+*.bak
+node_modules/
+
+# Research notes, kept private
+studies/
+AUDIT.md
