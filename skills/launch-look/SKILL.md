@@ -31,7 +31,25 @@ Flip the page colour when the story turns: problem to product, or proof to resul
 
 ## Soft glass look
 
-Studied from one 52 s film for a calm work tool. Use it when the user asks for glass, frosted, airy, clean or "Apple-like". These recipes are written from the frames. Build a still and look at it before a full film.
+Studied from one 52 s film for a calm work tool. Use it when the user asks for glass, frosted, airy, clean or "Apple-like". The recipes below were built and rendered as stills, and they hold up. Still check one still before a full film.
+
+Values that worked at 1920x1080, with blue as the brand colour:
+```css
+/* background */
+.page  { background:#f3f6fc }
+.blob  { position:absolute; border-radius:50%; filter:blur(130px) }
+.tint  { left:1000px; top:-360px; width:1300px; height:820px; background:#aee6f6 }
+.pool  { left:-200px; top:640px; width:2300px; height:900px; background:#3f6fe8 }
+/* glass pill: white pill, then three rings, each about 50 px bigger all round */
+.pill  { border-radius:999px; background:#fff; box-shadow:0 30px 80px #2f55d833, inset 60px 0 90px -40px #3f6fe855 }
+.ring  { border-radius:999px; border:1.5px solid #ffffff66 }   /* fills: #ffffff55, #ffffff2e, #ffffff1a */
+/* glass bead */
+.bead  { border-radius:50%; background:radial-gradient(circle at 38% 26%,#fff 0 22%,#dfe9ff 38%,#6d92f2 72%,#2f55d8 100%); box-shadow:0 30px 50px #2f55d844, inset 0 -10px 24px #1f3fb055 }
+/* glass sheet, inside a parent with perspective:2400px, turned rotateX(16deg) rotateY(-5deg) */
+.sheet { border-radius:36px; background:#ffffffe6; border:2px solid #ffffffcc; box-shadow:0 0 0 1px #9fd8f566, 0 0 90px #7fb6ff66 }
+.ghost { border-radius:40px; border:2px solid #ffffff55; background:#ffffff14 }   /* two of them, 17 and 34 px wider */
+```
+Add fine grain over the background at about 5%. `backdrop-filter` rendered without trouble, but the look does not need it.
 
 **Background: one family of colour, three depths.**
 - Near-white page with a hint of the brand colour.
@@ -45,7 +63,7 @@ Studied from one 52 s film for a calm work tool. Use it when the user asks for g
 - A white or tinted pill in the middle.
 - Two or three larger rings around it, same shape, each one fainter. They look like thick glass edges.
 - A soft inner glow of the brand colour at one end of the pill.
-- Build: stacked rounded boxes, each bigger and more see-through (about 35%, 20%, 10% white), a thin white edge line at 40%, and a soft coloured shadow inside. Try `backdrop-filter: blur()` only after a test render shows it works.
+- Build: stacked rounded boxes, each bigger and more see-through, a thin white edge line, and a soft coloured shadow inside. Make the pill wide enough that the full line and the cursor stay inside it.
 - The pill starts huge, past the frame edges, and shrinks to its place as the typing ends.
 
 **Glass ball and rings.** A soft ball of brand colour with 2 or 3 faint rings round it sits behind a line of words. One word inside the ball turns white. The ball slides to the next word.
