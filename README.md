@@ -10,6 +10,8 @@ You ask in plain words. Claude plans the story, builds every scene in code, adds
 
 Nothing here is guesswork. We studied 12 real launch films, one picture at a time. Every speed, size and loudness in the skills comes from those films.
 
+**See it first:** [watch the 29 second film about these skills](https://github.com/formistra/motion-skills/releases/download/samples-v1/motion-skills.mp4). It was made with them.
+
 <p align="center">
   <img src="docs/tideline.gif" alt="A sample film for a made-up app called Tideline" width="49%">
   <img src="docs/larder.gif" alt="A sample film for a made-up app called Larder, shown on a laptop" width="49%">
@@ -192,7 +194,11 @@ Want to hear them? Download [sound-board.html](https://github.com/formistra/moti
 
 ## Sample films
 
-Six test films are on the [sample films page](https://github.com/formistra/motion-skills/releases/tag/samples-v1). Click a name below to download it.
+The films are on the [sample films page](https://github.com/formistra/motion-skills/releases/tag/samples-v1). Click a name below to download it.
+
+Start with [motion-skills.mp4](https://github.com/formistra/motion-skills/releases/download/samples-v1/motion-skills.mp4). It is the film about the skills themselves, 29 s, with sound.
+
+The six below are test films.
 
 | Film | Length | What it tests | Who made it |
 |---|---|---|---|
