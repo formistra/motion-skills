@@ -113,6 +113,10 @@ MO.draw(tl, "#tickPath", 9, 10*F);                          // a line draws itse
 
 **Card to new content of the same kind.** Don't move it. Swap the icon, tint and text in 3 to 4 f, on the beat, three or four times.
 
+**Long chain, one object.** Short clips are often nothing but this. One `MO.box` in the middle goes through 5 to 8 forms: icon, card, search bar, list, pill, player, full screen. Hold each 0.5 to 1 s. Each change takes 6 to 10 f, with 1 or 2 blurred frames in the middle. Change on the beat.
+
+**One row stays.** A list closes, but the row that was picked stays where it is. Fade the other rows in 3 f, then shrink the box round that row until it is a pill. The pill is the start of the next form.
+
 **Grid out of nothing.** A thin bar opens into one wide card in 6 f. It splits in two, then four, while soft colour inside sharpens into the pictures. Good for "it made these for you".
 
 ## Sound and music

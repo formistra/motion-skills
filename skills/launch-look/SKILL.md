@@ -54,7 +54,12 @@ HyperFrames has these fonts by name: Inter, Outfit, Montserrat, Poppins, Nunito,
 - One main thing, large, near the centre. Fill 50 to 80% of the width.
 - Let big things run off the edge. A cropped screen feels larger than a small whole one.
 - Keep words inside the middle 80%.
+- One object in the middle with a short line close to it beats two columns. Two columns look like a slide.
 - Empty space is fine around one strong object. A small window in a big empty frame isn't.
+- In a short clip, the one object can be small, 25 to 40% of the width, when the background is plain and nothing else is on screen.
+- A very tight crop works too. One button or one field can fill the frame for a second.
+- Behind a headline, the product screen can be wallpaper: large, faded to about 15%, a little blurred.
+- In an explainer, give each idea its own background colour. Keep the guide dot and the text style the same in all of them.
 - Make pictures and backgrounds bigger than the frame, so moves never show a bare edge.
 
 ## Product screens

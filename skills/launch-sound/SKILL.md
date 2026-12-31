@@ -25,6 +25,11 @@ It borrows ACE-Step 1.5 from the user's movie studio folder and never writes the
 - "epic cinematic trailer score, dark suspense build, low ominous drone, ticking clock pulse, tense rising strings, then huge taiko drums, deep brass braams and heroic hybrid orchestra, powerful, clean mix". The user approved this one for a security product
 - "playful light funk pop for a phone app advert, dry snappy drums, bouncy slap bass, muted guitar, finger snaps, sunny and clever, clean mix"
 
+**A song the user likes.** The music in Google's "Welcome to the Gemini era" film. Its name isn't known. Measured, not heard: about 89 beats a minute, which can also be felt as 178. Likely C sharp major. Soft and warm, with strong low and middle sound and little sparkle on top. It likely has voices. The first 3 s are very quiet. Near the middle it drops to almost nothing for one second, then comes back louder. It fades over the last 5 s. Loudness about −16 LUFS, softer than most launch films. Words to try, not yet tested by ear:
+- "warm uplifting indie pop for a tech film, soft hand claps and light drums, round bass, gentle piano and airy wordless voices, hopeful and human, starts very quiet, clean mix" with `--bpm 89 --key "C# major"`
+
+Make 4 to 6 takes and let the user choose. Cut a one-second gap into the track near the middle and place the film's main reveal right after it.
+
 **Pick a take:** `beat` of 0.8 or more, `closest_bpm` equal to what you asked, and `music_ends` later than the film needs. Soft, calm music scores lower, about 0.5, and that is normal. Tracks often end 4 to 12 s early, so ask for at least 20 s more than the film. Takes with the same words can differ a lot, so make 4 to 6. Then fit two of them and let the user choose by ear.
 
 **What to look for in any track:** a clear drop, a thin intro, a steady beat. 110 to 128 beats a minute suits most launches. 120 is easiest, because each beat is exactly 15 frames.

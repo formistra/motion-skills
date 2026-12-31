@@ -196,5 +196,111 @@
       const d = document.createElement("div"); d.style.cssText = `position:absolute;inset:0;background:url(${cv.toDataURL()});mix-blend-mode:overlay;opacity:${o.grain ?? 0.12}`; E.appendChild(d); }
   }
 
-  window.LK = { F, ready, ease, bez, zoomEase, zoom, rand, grid, speedUp, split, words, drift, swap, pushCut, zoomCut, click, tap, cam, fly, shape, wash, type, count, row, light };
+  // ---- moves from the third set of films (18 short clips and launch films) ----
+  const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  // runs draw(p) for p 0..1. A setter is used, not onUpdate, so jumping to any time still draws
+  function run(tl, t, dur, draw) {
+    const o = { _p: 0, get p() { return this._p; }, set p(v) { this._p = v; draw(v); } };
+    tl.fromTo(o, { p: 0 }, { p: 1, duration: dur, ease: "none", immediateRender: false }, t); draw(0);
+    return t + dur;
+  }
+  // where a thing sits inside the stage of another thing, in stage px
+  function spot(x, stage) {
+    const pr = stage.getBoundingClientRect(), k = pr.width / stage.offsetWidth || 1;
+    if (x && x.x !== undefined && !x.getBoundingClientRect) return { x: x.x, y: x.y, w: x.w || 0, h: x.h || 0 };
+    const r = el(x).getBoundingClientRect();
+    return { x: (r.left + r.width / 2 - pr.left) / k, y: (r.top + r.height / 2 - pr.top) / k, w: r.width / k, h: r.height / k };
+  }
+
+  // GUIDE: one small dot that is never cut. It circles a thing, flies at it and hits it, and the hit is what
+  // changes the scene. Give the dot left:0;top:0 in a full-frame stage. The first stop is {t, x, y}. Then:
+  //   {t, x, y}                    fly there on a soft curve
+  //   {t, hit:"#thing"}            strike its edge at t, at top speed. The thing tips and settles
+  //   {t, around:"#thing", turns}  circle it until t. turns 0.5 = half way round, minus = the other way
+  // Call it before other moves on the things it hits, so they are measured at rest. Returns {pos, hits}.
+  function guide(tl, dot, stops, o = {}) {
+    const d = el(dot), P = d.offsetParent || document.body, size = o.size ?? d.offsetWidth, segs = [], hits = [];
+    let at = { x: stops[0].x, y: stops[0].y }, t0 = stops[0].t;
+    stops.slice(1).forEach((s) => {
+      const A = at, a = t0, b = s.t; let f;
+      if (s.around) {
+        const m = spot(s.around, P), a0 = Math.atan2(A.y - m.y, A.x - m.x), r0 = Math.hypot(A.x - m.x, A.y - m.y);
+        const r1 = s.r ?? Math.max(m.w, m.h) * 0.78, e = fn(s.ease || "power2.out"), e2 = fn("power3.out"), n = s.turns ?? 0.5;
+        f = (p) => { const q = a0 + Math.PI * 2 * n * e(p), r = r0 + (r1 - r0) * e2(p); return { x: m.x + Math.cos(q) * r, y: m.y + Math.sin(q) * r }; };
+      } else {
+        let B = { x: s.x, y: s.y }, e = fn(s.ease || "power2.inOut"), bend = s.bend ?? 0.18;
+        if (s.hit) {
+          const m = spot(s.hit, P); let ux = A.x - m.x, uy = A.y - m.y; const L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L;
+          const edge = Math.min(m.w / 2 / Math.max(Math.abs(ux), 1e-3), m.h / 2 / Math.max(Math.abs(uy), 1e-3)) * (s.depth ?? 0.92);
+          B = { x: m.x + ux * edge, y: m.y + uy * edge }; e = fn(s.ease || "power3.in"); bend = s.bend ?? 0.3; hits.push(b);
+          if (s.tip !== false) {
+            const T = el(s.tip || s.hit), rot = (ux >= 0 ? 1 : -1) * (s.deg ?? 12);
+            tl.fromTo(T, { rotation: 0, scale: 1 }, { rotation: rot, scale: 0.92, duration: 2 * F, ease: "power2.out", immediateRender: false }, b)
+              .to(T, { rotation: 0, scale: 1, duration: 12 * F, ease: "back.out(2.2)" }, b + 2 * F);
+          }
+        }
+        const dx = B.x - A.x, dy = B.y - A.y, C = { x: (A.x + B.x) / 2 - dy * bend, y: (A.y + B.y) / 2 + dx * bend };
+        f = (p) => { const q = e(p), i = 1 - q; return { x: i * i * A.x + 2 * i * q * C.x + q * q * B.x, y: i * i * A.y + 2 * i * q * C.y + q * q * B.y }; };
+      }
+      segs.push({ a, b, f }); at = f(1); t0 = b;
+    });
+    const end = t0, first = { x: stops[0].x, y: stops[0].y };
+    const pos = (t) => { if (!segs.length || t <= segs[0].a) return first; for (const s of segs) if (t <= s.b) return s.f(clamp((t - s.a) / (s.b - s.a || 1e-6))); return at; };
+    run(tl, 0, end, (v) => {
+      const t = v * end, p = pos(t), q = pos(t - F / 2), r = pos(t + F / 2), vx = r.x - q.x, vy = r.y - q.y;
+      const k = Math.min(2.2, Math.hypot(vx, vy) / (size * 1.1)) * (o.stretch ?? 1);   // round when slow, a pill when fast
+      g.set(d, { x: p.x - size / 2, y: p.y - size / 2, rotation: k > 0.05 ? (Math.atan2(vy, vx) * 180) / Math.PI : 0, scaleX: 1 + k, scaleY: 1 - 0.12 * k });
+    });
+    return { pos, hits };
+  }
+
+  // WORLD: a new colour world opens as a circle from one spot, usually the thing the guide just hit.
+  // The layer is the new scene, full frame, stacked above the old one. o.rim = a round outline to ride the edge
+  function world(tl, layer, from, t, dur = 12 * F, o = {}) {
+    const L = el(layer), P = L.offsetParent || document.body, c = spot(from, P), W = L.offsetWidth, H = L.offsetHeight;
+    const R = Math.hypot(Math.max(c.x, W - c.x), Math.max(c.y, H - c.y)) + 4, e = fn(o.ease || "power2.out"), rim = o.rim && el(o.rim);
+    if (rim) g.set(rim, { opacity: 0 });
+    let mine = false;   // several worlds may share one rim: only the one that is opening may touch it
+    return run(tl, t, dur, (p) => {
+      const r = R * e(p), on = p > 0 && p < 1;
+      L.style.clipPath = `circle(${r.toFixed(1)}px at ${c.x}px ${c.y}px)`;
+      if (rim && (on || mine)) { g.set(rim, { x: c.x - r, y: c.y - r, width: r * 2, height: r * 2, opacity: on ? 0.7 * (1 - p) : 0 }); mine = on; }
+    });
+  }
+
+  // RING: things sit on a circle round a centre line and turn slowly. Give each item left:0;top:0.
+  // c = {x,y} middle of the ring in stage px. Starts small in the middle, opens, turns, closes again
+  function ring(tl, items, c, t, dur, o = {}) {
+    const E = typeof items === "string" ? [...document.querySelectorAll(items)] : [...items], n = E.length;
+    const rx = o.rx ?? 560, ry = o.ry ?? 330, turns = o.turns ?? 0.2, inT = o.in ?? 14 * F, every = o.every ?? 1.5 * F, out = o.out ?? 8 * F;
+    const eIn = fn("expo.out"), eOut = fn("power3.in");
+    return run(tl, t, dur, (v) => {
+      const tt = v * dur, live = v > 0 && v < 1;
+      E.forEach((e, i) => {
+        const gr = eIn(clamp((tt - i * every) / inT)), lv = o.leave === false ? 0 : eOut(clamp((tt - (dur - out)) / out));
+        const a = (i / n) * Math.PI * 2 + (o.start ?? -Math.PI / 2) + Math.PI * 2 * turns * (tt / dur), k = (0.35 + 0.65 * gr) * (1 - 0.55 * lv);
+        g.set(e, { xPercent: -50, yPercent: -50, x: c.x + Math.cos(a) * rx * k, y: c.y + Math.sin(a) * ry * k, scale: gr * (1 - lv) * (1 + 0.12 * Math.sin(a)),
+          opacity: live || o.leave === false ? Math.min(1, gr * 4) * (1 - lv) : 0, zIndex: Math.round(50 + 40 * Math.sin(a)) });
+      });
+    });
+  }
+
+  // SLOT: one word in a line keeps changing while the rest of the line stays. Put the choices in one holder:
+  // <span id="slot"><b>brand</b><b>website</b><b>reality</b></span>. The line closes up or opens to fit each one.
+  // t = first frame of the second choice. Returns the first frame of the last choice
+  function slot(tl, holder, t, o = {}) {
+    const H = el(holder), kids = [...H.children], every = o.every ?? 14 * F, dur = o.dur ?? 7 * F;
+    g.set(H, { display: "inline-grid", verticalAlign: "baseline" }); g.set(kids, { gridArea: "1 / 1", justifySelf: "start", whiteSpace: "nowrap", display: "block" });
+    const w = kids.map((k) => k.offsetWidth), h = kids[0].offsetHeight * (o.rise ?? 0.4);
+    g.set(H, { width: w[0] }); tl.set(kids.slice(1), { opacity: 0 }, 0);
+    kids.slice(1).forEach((k, i) => {
+      const T = t + i * every, old = kids[i];
+      tl.to(old, { y: -h, opacity: 0, duration: 3 * F, ease: "power2.in" }, T - 3 * F);
+      ready(tl, k, { y: h }, T); tl.set(k, { opacity: 1 }, T).fromTo(k, { y: h }, { y: 0, duration: dur, ease: "expo.out", immediateRender: false }, T);
+      tl.fromTo(H, { width: w[i] }, { width: w[i + 1], duration: dur, ease: ease.house, immediateRender: false }, T - 2 * F);
+    });
+    return t + (kids.length - 2) * every;
+  }
+
+  window.LK = { F, ready, ease, bez, zoomEase, zoom, rand, grid, speedUp, split, words, drift, swap, pushCut, zoomCut, click, tap, cam, fly, shape, wash, type, count, row, light, guide, world, ring, slot };
 })();

@@ -30,6 +30,19 @@ If the product is a website link, `/product-launch-video` can capture the site. 
 9. One page colour, one action colour. Save rich colour for the reveal.
 10. Every sound has a visible cause.
 
+## Short clips, 8 to 15 s
+
+A newer format, studied from 13 clips made for phone feeds. Use it when the user asks for a short, a teaser, a loop or "one for TikTok".
+
+- **One idea.** One product, one feature, one small story.
+- **One object in the middle** on a plain soft background. It changes 5 to 8 times: icon, card, search bar, list, pill, player, full screen. Each form holds 0.5 to 1 s. Build it as a `MO.box` chain from [morph-transitions](../morph-transitions/SKILL.md).
+- **Small words, lots of space.** Text can be as small as 3% of the height. Nothing else on screen.
+- **A guide helps.** A cursor, a dot or a star leads the eye from one change to the next. See [launch-motion](../launch-motion/SKILL.md).
+- **Make it loop.** End on the frame it began with.
+- **Music.** 96 to 136 beats a minute. Change the object on the beat.
+
+For a longer explainer with a voice, give each idea its own colour world, about 2.5 s each, and let one dot cause every change.
+
 ## Steps
 
 **1. Brief.** Find these in the request, the product and its code: who it is for, the one promise, the real task it does, brand colours and logo, length, shape (wide or tall), voice or no voice, the next step for the viewer. Ask only what you can't find and can't sensibly choose. Defaults: 30 to 45 s, 1920x1080, 30 frames a second, no voice.
@@ -74,6 +87,9 @@ Passing the checker is not proof that a film is good. It only finds known faults
 **7. Hand over.** Say what is made up (numbers, names, quotes). Say plainly that you measured the sound but could not hear it, and ask the user to listen.
 
 ## Never
+- Build a film as a row of slides: the same layout again and again, a picture on one side and a line on the other. Keep one object in the middle and let it turn into the next thing.
+- Write lines that name a feature in the abstract ("It plans the story"). Speak to the viewer, say what they get, and show the real thing: the prompt they type, a real result, the real install line.
+- Judge a film by the checker alone. Before handing over, put its frames next to frames of the films it learned from.
 
 - Invent a number, customer, quote or award. Use a clear placeholder and tell the user.
 - Copy a studied film's art, words, music or layout. Take the method only.

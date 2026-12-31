@@ -70,7 +70,8 @@ This replaces the film's sound, so leave effects out of the HyperFrames project.
 2. **Cause first.** Sound the press, then let the screen answer.
 3. **Small sounds land on the frame.** Clicks, ticks and pops: within 1 frame. A whoosh is loudest 1 to 3 frames after the cut, or at the fastest frame. The mixer does this.
 4. **Size sets loudness.** A camera dive is loud. A text slide is about 11 dB softer. Same sound, different weight.
-5. **One job, one sound.** Pick 4 to 7 kinds for the whole film. The same action always gets the same kind.
+5. **A whoosh is for a big move only.** Two or three in a film. A film where every change gets a whoosh sounds cheap, and the user said so. Hits get a `tap`, presses a `click`, small things a `pop`, rows a `tick`.
+5b. **One job, one sound.** Pick 4 to 7 kinds for the whole film. The same action always gets the same kind.
 6. **Never the same take twice in a row.** Most films reuse one file, and it's their weakest habit. The mixer changes the take and softens fast repeats.
 7. **4 to 8 sounds per 10 s, with rests.** A run of ticks counts as one. Leave at least one rest of 1.5 s or more. One very busy film uses about 14.
 8. **Effects lead in thin music. Music leads in full music.** Put the detail in the quiet opening. Once the beat is in, keep only presses and big moves.
