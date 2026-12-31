@@ -51,6 +51,10 @@ For a longer explainer with a voice, give each idea its own colour world, about 
 
 **3. Style.** Pick one family from [references/styles.md](references/styles.md). The user's brand always wins over the family's colours and fonts.
 
+**Offer choices first.** Before building, give the user two or three clearly different directions. Each is two lines: the family, the background, how the product is shown, and the main move. For example: "Soft glass: pale blue page, product on tilted glass sheets, huge words that pull back" against "One object: warm page, a dot that turns one object into the next". Let them pick or mix. Skip this only if they named a style or said not to stop.
+
+**Don't repeat the last film.** Look at the last film made for this user. Change at least two of these: the family, the background, how the product is framed, the main kind of scene change.
+
 **4. Beat sheet.** Write a table before any code: time, words on screen, what we see, how it leaves, sound. Choose the music first when there is no voice. Record the voice first when there is one. Show the user this table unless they asked for no stops.
 
 **5. Build.** Block the whole film with plain boxes and check the timing. Then add the look and grain. Pick the kits you need:

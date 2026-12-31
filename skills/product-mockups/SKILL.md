@@ -87,6 +87,21 @@ Options for any screen: `far:"right"` blurs the far side like a lens. `fade:"bot
 
 After every move, drift 1 to 3 degrees a second. A tilted thing that stops dead looks like a still.
 
+## Glass panels
+
+Studied from one 52 s film. The product screen is shown as a sheet of soft glass, with no browser bar and no laptop.
+
+- **The sheet.** White at about 90%, corners rounded 28 to 40 px. A thin bright edge line, and a soft outer glow in the brand colour. No hard shadow.
+- **Ghost edges.** Two or three faint copies sit behind it, each a few pixels wider and more see-through. It reads as thick glass.
+- **Arrive close, then pull back.** Start so close that only the logo and menu show. Pull back and tilt the top away until the whole sheet stands in frame, with its bottom running off the edge. About 1.2 s.
+- **Tilt.** Lean it back 15 to 25 degrees, and turn it a little left or right. Keep it turning slowly.
+- **Close-up pass.** Push in on one corner until its text is the size of a headline. Slide across the top row. Pull back out. This is how the viewer reads the numbers.
+- **Swap by passing through.** The next screen fades in over the old one while both keep the same tilt and drift. For a few frames you see both, like two sheets of glass.
+- **Many sheets.** Four or five small sheets float at different depths and sizes, some cut by the frame edge. The camera drifts through them. Faint words sit behind them. Then one sheet comes forward and fills the frame.
+- **Line and sheet.** A short line on top, the sheet rising from the bottom edge. Use it once, near the end.
+
+Fill each sheet with a real, full screen of the product. A sheet with three grey bars looks like a template.
+
 ## Make it look real
 
 - **Draw screens big.** Laptop 1920x1200, browser 1920x1154, phone 860x1840. The pose shrinks them. This keeps text sharp.

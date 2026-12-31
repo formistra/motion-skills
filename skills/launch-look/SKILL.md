@@ -29,6 +29,37 @@ Flip the page colour when the story turns: problem to product, or proof to resul
 
 `LK.light()` in [launch-motion](../launch-motion/SKILL.md) makes the light and grain.
 
+## Soft glass look
+
+Studied from one 52 s film for a calm work tool. Use it when the user asks for glass, frosted, airy, clean or "Apple-like". These recipes are written from the frames. Build a still and look at it before a full film.
+
+**Background: one family of colour, three depths.**
+- Near-white page with a hint of the brand colour.
+- A pale tint of that colour in the top right corner.
+- A deep pool of that colour rising from the bottom, like a hill. All edges fully soft.
+- The pool moves slowly and swells a little on each scene change. For the logo moment it turns darker right behind the logo, then relaxes.
+- Now and then a scene sits on plain near-white for contrast. Then the pool comes back.
+- Build: 3 big blurred shapes (`filter: blur(120px)` or more) on the page colour. Add grain.
+
+**Glass pill.** For a search box, a number or a key phrase.
+- A white or tinted pill in the middle.
+- Two or three larger rings around it, same shape, each one fainter. They look like thick glass edges.
+- A soft inner glow of the brand colour at one end of the pill.
+- Build: stacked rounded boxes, each bigger and more see-through (about 35%, 20%, 10% white), a thin white edge line at 40%, and a soft coloured shadow inside. Try `backdrop-filter: blur()` only after a test render shows it works.
+- The pill starts huge, past the frame edges, and shrinks to its place as the typing ends.
+
+**Glass ball and rings.** A soft ball of brand colour with 2 or 3 faint rings round it sits behind a line of words. One word inside the ball turns white. The ball slides to the next word.
+
+**Glass beads.** White-to-colour balls, light on top, colour underneath, soft shadow. They fly in as a chain, then spread and float in front of and behind the words. Words they pass over blur a little. Use 8 to 12, in three sizes.
+
+**Glass on product screens.** See [product-mockups](../product-mockups/SKILL.md), "Glass panels".
+
+**Words in this look.**
+- One huge word fills the frame first, a little see-through and blurred. Then the camera pulls back and the full line sits small in the middle.
+- Dark ink for most words. One word in the brand colour.
+- Words arrive blurred and sharpen. Old words fade to grey as the next ones come.
+- A tall list scrolls up through the middle. The middle line is big and in colour. Lines above and below are small, pale and blurred.
+
 ## Type
 
 | Use | Capital height, share of the frame | About, at 1080p |
@@ -50,6 +81,16 @@ Flip the page colour when the story turns: problem to product, or proof to resul
 HyperFrames has these fonts by name: Inter, Outfit, Montserrat, Poppins, Nunito, Archivo Black, EB Garamond, Playfair Display and more. Any other font needs its file in the project.
 
 ## Layout
+
+**Change the framing from scene to scene.** One film should use at least four of these, and never the same one twice in a row:
+- One huge word that fills the frame.
+- A small line in the middle of an empty page.
+- One object in the middle with a short line close to it.
+- A product screen that fills the frame, tilted back.
+- A close-up of one part of that screen.
+- A line on top with the screen rising from the bottom edge.
+- Several panels floating at different depths.
+- A scrolling list with the middle line lit.
 
 - One main thing, large, near the centre. Fill 50 to 80% of the width.
 - Let big things run off the edge. A cropped screen feels larger than a small whole one.

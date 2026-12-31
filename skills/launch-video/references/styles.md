@@ -11,6 +11,7 @@ Pick one. Don't mix two. The user's brand colours and font replace the ones here
 | **Brand worlds** | Design, shops, lifestyle | Full photos, a new colour world per example | Cut at top speed, colour wash for AI edits | Voice with a steady groove |
 | **One shape** | Brand news, a new logo | Lots of empty space, one dot or line | Creep, jump, settle. Long still parts | Stops and starts with the shape |
 | **3D stage** | Short ads | One lit set, bending panels | Cuts under 1.5 s, headline and product move as one | Hits on the cuts |
+| **Soft glass** | Calm work tools, AI helpers, anything "clean" | Near-white page, one colour in three depths, glass pills, beads and sheets | Huge word then pull back, sheets that tilt and drift, pass-through swaps | Light, airy, soft hits |
 | **Music-led demo** | 60 s or more, no voice | Four background colours, product sheets | Land, drift smaller, drop away | Music carries it. Cut to its big changes |
 
 ## How to choose
